@@ -110,6 +110,7 @@ nav{position:sticky;top:0;z-index:100;background:rgba(250,249,246,0.97);backdrop
 .qr-lightbox-download{display:inline-block;font-family:var(--sans);font-size:12px;letter-spacing:0.15em;text-transform:uppercase;color:#fff;background:var(--sage-deep);text-decoration:none;padding:12px 28px;border-radius:3px;transition:opacity 0.2s}
 .qr-lightbox-download:hover{opacity:0.87}
 .gift-ticket-qr-box img{width:88px;height:auto;display:block;border-radius:2px}
+.gift-amazon{margin-top:1.5rem;background:rgba(255,255,255,0.85);border-radius:12px;box-shadow:0 26px 60px -32px rgba(42,36,32,0.32);padding:1.75rem 2.75rem;display:flex;align-items:center;justify-content:space-between;gap:1.5rem}
 @media(max-width:640px){
   .gift-ticket{display:flex;flex-direction:column;border-radius:10px}
   .gift-ticket-main{display:block;padding:2rem}
@@ -120,6 +121,7 @@ nav{position:sticky;top:0;z-index:100;background:rgba(250,249,246,0.97);backdrop
   .gift-ticket-stub{display:flex;flex-direction:row;width:auto;border-radius:0 0 10px 10px;padding:2rem;justify-content:center;gap:1.5rem}
   .gift-ticket-qr-cell{width:auto}
   .gift-ticket-qr-cell:first-child{border-bottom:none;border-right:0.5px solid rgba(42,36,32,0.22);padding-right:1.5rem}
+  .gift-amazon{flex-direction:column;text-align:center;gap:0.75rem;padding:1.5rem}
 }
 
 /* ── SCHEDULE ────────────────────────────────────── */
@@ -811,6 +813,13 @@ footer em{color:var(--sage-deep)}
         </div>
       </div>
     </div>
+    <div class="gift-amazon fade-in">
+      <div>
+        <span style="font-family:var(--display);font-size:26px;color:var(--dark)">Amazon</span>
+        <span style="font-family:var(--sans);font-size:15.5px;color:var(--muted);display:block;margin-top:3px" data-i18n="reg.amazon.desc">Nuestra lista de regalos en Amazon</span>
+      </div>
+      <a class="reg-link" href="https://www.amazon.com/wedding/share/daniyjimmy" target="_blank" rel="noopener" style="flex-shrink:0;margin-left:1.5rem" data-i18n="reg.amazon.cta">Ver lista →</a>
+    </div>
     <p class="fade-in" style="margin-top:1.25rem;text-align:center;font-family:var(--sans);font-size:12px;letter-spacing:0.06em;color:var(--muted)" data-i18n="reg.qr.tap">Haz click en cualquier código QR para ampliarlo y/o descargarlo</p>
   </div>
 </div>
@@ -878,6 +887,7 @@ es:{
   'reg.honey.title':'Fondo de luna de miel','reg.honey.desc':'Contribuye a nuestra primera aventura como esposos','reg.honey.link':'Contribuir →',
   'reg.zelle.desc':'Envía un regalo directamente vía Zelle','reg.zelle.info':'dbohrta@gmail.com','reg.account.label':'Número de cuenta:',
   'reg.qr.title':'Banco De Crédito (BCP)','reg.qr.desc':'Transferencia directa a nuestra cuenta en Bolivia','reg.qr.info':'[Número de cuenta · Banco]',
+  'reg.amazon.desc':'Nuestra lista de regalos en Amazon','reg.amazon.cta':'Ver lista →',
   'reg.copy':'Copiar','reg.copied':'¡Copiado!','reg.qr.tap':'Haz click en cualquier código QR para ampliarlo y/o descargarlo','qr.download':'Descargar',
   'sched.eyebrow':'Sábado, 19 de Diciembre de 2026','sched.program.title':'Programación',
   'sched.1.title':'Ceremonia religiosa','sched.2.title':'Cóctel de recepción','sched.3.title':'Cena de recepción',
@@ -933,6 +943,7 @@ en:{
   'reg.honey.title':'Honeymoon fund','reg.honey.desc':'Contribute to our first adventure as a married couple','reg.honey.link':'Contribute →',
   'reg.zelle.desc':'Send a gift directly via Zelle','reg.zelle.info':'dbohrta@gmail.com','reg.account.label':'Account number:',
   'reg.qr.title':'BCP','reg.qr.desc':'Direct transfer to our Bolivian bank account','reg.qr.info':'[Account number · Bank]',
+  'reg.amazon.desc':'Our Amazon gift registry','reg.amazon.cta':'View registry →',
   'reg.copy':'Copy','reg.copied':'Copied!','reg.qr.tap':'Click any QR code to enlarge and/or download it','qr.download':'Download',
   'sched.eyebrow':'Saturday, December 19, 2026','sched.program.title':'Program',
   'sched.1.title':'Religious ceremony','sched.2.title':'Reception cocktail','sched.3.title':'Reception dinner',
