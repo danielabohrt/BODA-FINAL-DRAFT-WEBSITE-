@@ -298,6 +298,30 @@ nav{position:sticky;top:0;z-index:100;background:rgba(250,249,246,0.97);backdrop
 .pw-modal .pw-btn:hover{background:var(--sage-deep)}
 .pw-error{font-family:var(--sans);font-size:12px;color:#7a2828;margin-top:0.6rem;min-height:16px}
 
+/* ── FIND YOUR TABLE ─────────────────────────────── */
+.mesa-wrap{max-width:640px;margin:0 auto;padding:4rem 2rem 6rem;text-align:center}
+.mesa-search-box{position:relative;max-width:420px;margin:0 auto}
+.mesa-search-input{width:100%;padding:14px 18px;font-family:var(--sans);font-size:16px;border:1px solid var(--border-soft);border-radius:8px;background:#fff;outline:none;transition:border-color 0.2s;box-sizing:border-box}
+.mesa-search-input:focus{border-color:var(--sage-deep)}
+.mesa-suggestions{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;border:1px solid var(--border-soft);border-top:none;border-radius:0 0 8px 8px;box-shadow:0 14px 30px -18px rgba(42,36,32,0.3);text-align:left;max-height:220px;overflow-y:auto;z-index:10}
+.mesa-suggestions.open{display:block}
+.mesa-suggestion-item{padding:12px 18px;cursor:pointer;font-family:var(--sans);font-size:15px;color:var(--dark);border-bottom:0.5px solid rgba(42,36,32,0.08)}
+.mesa-suggestion-item:last-child{border-bottom:none}
+.mesa-suggestion-item:hover{background:var(--sand-pale)}
+.mesa-empty{display:none;margin-top:1.5rem;font-family:var(--sans);font-size:14px;color:var(--muted)}
+.mesa-empty.show{display:block}
+.mesa-result{display:none;margin-top:2.5rem}
+.mesa-result.show{display:block}
+.mesa-result-name{font-family:var(--sans);font-size:13px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:0.5rem}
+.mesa-result-table{font-family:var(--display);font-size:42px;color:var(--sage-deep);margin-bottom:2rem}
+.mesa-floorplan{max-width:460px;margin:0 auto}
+.mesa-floorplan svg{width:100%;height:auto;display:block}
+.mesa-table-circle{fill:var(--sand-pale);stroke:var(--border);stroke-width:1;transition:fill 0.3s,stroke 0.3s}
+.mesa-table-circle.highlight{fill:var(--sage-deep);stroke:var(--sage-deep)}
+.mesa-table-label{font-family:var(--sans);font-size:11px;fill:var(--dark);text-anchor:middle;dominant-baseline:middle;pointer-events:none}
+.mesa-table-label.highlight{fill:#fff;font-weight:600}
+.mesa-reset-link{display:inline-block;margin-top:1.25rem;font-family:var(--sans);font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--sage-deep);text-decoration:underline;cursor:pointer}
+
 /* ── DASHBOARD ───────────────────────────────────── */
 .dashboard-wrap{max-width:900px;margin:0 auto;padding:4rem 2rem}
 .stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:2rem}
@@ -884,6 +908,66 @@ footer em{color:var(--sage-deep)}
   </div>
 </div>
 
+<!-- ══════════ FIND YOUR TABLE ══════════ -->
+<div id="page-mesa" class="page">
+  <div class="mesa-wrap">
+    <h2 class="section-title fade-in"><em data-i18n="mesa.title">Encuentra tu mesa</em></h2>
+    <div class="section-rule" style="margin-left:auto;margin-right:auto"></div>
+    <p class="fade-in" style="font-family:var(--display);font-size:16px;color:var(--mid);margin-bottom:2rem" data-i18n="mesa.intro">Escribe tu nombre para encontrar tu mesa.</p>
+    <div class="mesa-search-box fade-in">
+      <input type="text" class="mesa-search-input" id="mesa-search-input" oninput="mesaSearch(this.value)" data-i18n-ph="mesa.placeholder" placeholder="Escribe tu nombre..." autocomplete="off"/>
+      <div class="mesa-suggestions" id="mesa-suggestions"></div>
+    </div>
+    <p class="mesa-empty" id="mesa-empty" data-i18n="mesa.empty">No encontramos ese nombre. Por favor pregunta en la mesa de bienvenida.</p>
+    <div class="mesa-result" id="mesa-result">
+      <div class="mesa-result-name" id="mesa-result-name"></div>
+      <div class="mesa-result-table" id="mesa-result-table"></div>
+      <div class="mesa-floorplan">
+        <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="10" width="380" height="280" rx="6" fill="none" style="stroke:var(--border-soft)" stroke-width="1" stroke-dasharray="4 4"/>
+          <rect x="150" y="35" width="100" height="26" rx="4" style="fill:var(--sand);stroke:var(--border)" stroke-width="1"/>
+          <text x="200" y="52" font-size="9" style="font-family:var(--sans);fill:var(--mid)" text-anchor="middle" data-i18n="mesa.head.table">Mesa principal</text>
+          <rect x="150" y="115" width="100" height="70" rx="4" style="fill:var(--sand-light);stroke:var(--border-soft)" stroke-width="1"/>
+          <text x="200" y="154" font-size="9" style="font-family:var(--sans);fill:var(--mid)" text-anchor="middle" data-i18n="mesa.dance.floor">Pista</text>
+          <g>
+            <circle class="mesa-table-circle" id="mesa-table-1" cx="70" cy="95" r="20"/>
+            <text class="mesa-table-label" id="mesa-table-label-1" x="70" y="96">1</text>
+          </g>
+          <g>
+            <circle class="mesa-table-circle" id="mesa-table-2" cx="330" cy="95" r="20"/>
+            <text class="mesa-table-label" id="mesa-table-label-2" x="330" y="96">2</text>
+          </g>
+          <g>
+            <circle class="mesa-table-circle" id="mesa-table-3" cx="70" cy="155" r="20"/>
+            <text class="mesa-table-label" id="mesa-table-label-3" x="70" y="156">3</text>
+          </g>
+          <g>
+            <circle class="mesa-table-circle" id="mesa-table-4" cx="330" cy="155" r="20"/>
+            <text class="mesa-table-label" id="mesa-table-label-4" x="330" y="156">4</text>
+          </g>
+          <g>
+            <circle class="mesa-table-circle" id="mesa-table-5" cx="70" cy="220" r="20"/>
+            <text class="mesa-table-label" id="mesa-table-label-5" x="70" y="221">5</text>
+          </g>
+          <g>
+            <circle class="mesa-table-circle" id="mesa-table-6" cx="330" cy="220" r="20"/>
+            <text class="mesa-table-label" id="mesa-table-label-6" x="330" y="221">6</text>
+          </g>
+          <g>
+            <circle class="mesa-table-circle" id="mesa-table-7" cx="150" cy="255" r="20"/>
+            <text class="mesa-table-label" id="mesa-table-label-7" x="150" y="256">7</text>
+          </g>
+          <g>
+            <circle class="mesa-table-circle" id="mesa-table-8" cx="250" cy="255" r="20"/>
+            <text class="mesa-table-label" id="mesa-table-label-8" x="250" y="256">8</text>
+          </g>
+        </svg>
+      </div>
+      <span class="mesa-reset-link" onclick="mesaReset()" data-i18n="mesa.reset">Buscar otro nombre</span>
+    </div>
+  </div>
+</div>
+
 <!-- ══════════ DASHBOARD ══════════ -->
 <div id="page-dashboard" class="page">
   <div class="dashboard-wrap">
@@ -982,6 +1066,8 @@ es:{
   'hm.chocolate.title':'Tour del árbol a la barra','hm.chocolate.body':'Cómo se hace el chocolate, de principio a fin, en una plantación de cacao.','hm.chocolate.goal':'Objetivo: $300',
   'hm.zip.title':'Zip line y tranvía aéreo','hm.zip.body':'Cuatro horas de tirolesa, tranvía aéreo y caminata por el bosque tropical.','hm.zip.goal':'Objetivo: $200',
   'hm.catamaran.title':'Crucero en catamarán','hm.catamaran.body':'Día completo navegando y conociendo la costa de Santa Lucía.','hm.catamaran.goal':'Objetivo: $300',
+  'mesa.title':'Encuentra tu mesa','mesa.intro':'Escribe tu nombre para encontrar tu mesa.','mesa.placeholder':'Escribe tu nombre...','mesa.table.prefix':'Mesa',
+  'mesa.empty':'No encontramos ese nombre. Por favor pregunta en la mesa de bienvenida.','mesa.reset':'Buscar otro nombre','mesa.head.table':'Mesa principal','mesa.dance.floor':'Pista',
   'sched.eyebrow':'Sábado, 19 de Diciembre de 2026','sched.program.title':'Programación',
   'sched.1.title':'Ceremonia religiosa','sched.2.title':'Cóctel de recepción','sched.3.title':'Cena de recepción',
   'sched.transport.title':'Transporte','sched.transport.body':'Para los que necesiten, habrán buses disponibles desde la Plaza Humboldt hasta la parroquia, y de la parroquia al Club de Golf La Paz. Al acabar la fiesta, habrán taxis disponibles a pedido desde el Club de Golf.','sched.dresscode.title':'Código de vestimenta','sched.dresscode.body':'Formal / Black tie optional',
@@ -1045,6 +1131,8 @@ en:{
   'hm.chocolate.title':'Tree to Bar Chocolate Tour','hm.chocolate.body':'How chocolate is made, start to finish, on a working cacao plantation.','hm.chocolate.goal':'Goal: $300',
   'hm.zip.title':'Zip Line & Aerial Tram','hm.zip.body':'A 4-hour zip line, aerial tram, and rainforest hiking tour.','hm.zip.goal':'Goal: $200',
   'hm.catamaran.title':'Catamaran Sightseeing Cruise','hm.catamaran.body':'A full day sailing and sightseeing along the St. Lucia coast.','hm.catamaran.goal':'Goal: $300',
+  'mesa.title':'Find your table','mesa.intro':'Type your name to find your table.','mesa.placeholder':'Type your name...','mesa.table.prefix':'Table',
+  'mesa.empty':'We couldn\'t find that name. Please ask at the welcome table.','mesa.reset':'Search another name','mesa.head.table':'Head table','mesa.dance.floor':'Dance floor',
   'sched.eyebrow':'Saturday, December 19, 2026','sched.program.title':'Program',
   'sched.1.title':'Religious ceremony','sched.2.title':'Reception cocktail','sched.3.title':'Reception dinner',
   'sched.transport.title':'Transportation','sched.transport.body':'Transportation will be available from Plaza Humboldt to the church, and from the church to Club de Golf La Paz. At the end of the evening, taxis will be available upon request from the Golf Club.','sched.dresscode.title':'Dress code','sched.dresscode.body':'Formal / Black tie optional',
@@ -1200,6 +1288,62 @@ function openFundModal(id){
 function closeFundModal(){document.getElementById('fund-modal-overlay').classList.remove('open');}
 document.getElementById('fund-modal-overlay').addEventListener('click',function(e){if(e.target===this)closeFundModal();});
 
+// ── FIND YOUR TABLE (test data — placeholder) ──
+const seatingChart=[
+  {name:'Daniela Bohrt',table:1},
+  {name:'Jimmy Oatman',table:1}
+];
+function mesaNormalize(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();}
+function mesaSearch(value){
+  const box=document.getElementById('mesa-suggestions');
+  const empty=document.getElementById('mesa-empty');
+  document.getElementById('mesa-result').classList.remove('show');
+  const q=mesaNormalize(value);
+  if(!q){box.classList.remove('open');box.innerHTML='';empty.classList.remove('show');return;}
+  const matches=seatingChart.filter(g=>mesaNormalize(g.name).includes(q));
+  if(!matches.length){box.classList.remove('open');box.innerHTML='';empty.classList.add('show');return;}
+  empty.classList.remove('show');
+  box.innerHTML=matches.slice(0,6).map(g=>'<div class="mesa-suggestion-item" onclick="mesaSelect(\''+g.name.replace(/'/g,"\\'")+'\')">'+g.name+'</div>').join('');
+  box.classList.add('open');
+}
+function mesaSelect(name){
+  const guest=seatingChart.find(g=>g.name===name);
+  if(!guest)return;
+  document.getElementById('mesa-search-input').value=guest.name;
+  document.getElementById('mesa-suggestions').classList.remove('open');
+  document.getElementById('mesa-empty').classList.remove('show');
+  document.getElementById('mesa-result-name').textContent=guest.name;
+  document.getElementById('mesa-result-table').textContent=t('mesa.table.prefix')+' '+guest.table;
+  document.querySelectorAll('.mesa-table-circle').forEach(el=>el.classList.remove('highlight'));
+  document.querySelectorAll('.mesa-table-label').forEach(el=>el.classList.remove('highlight'));
+  const circle=document.getElementById('mesa-table-'+guest.table);
+  const label=document.getElementById('mesa-table-label-'+guest.table);
+  if(circle)circle.classList.add('highlight');
+  if(label)label.classList.add('highlight');
+  document.getElementById('mesa-result').classList.add('show');
+}
+function mesaReset(){
+  const input=document.getElementById('mesa-search-input');
+  input.value='';
+  input.focus();
+  document.getElementById('mesa-result').classList.remove('show');
+  document.getElementById('mesa-empty').classList.remove('show');
+  document.getElementById('mesa-suggestions').classList.remove('open');
+  document.getElementById('mesa-suggestions').innerHTML='';
+}
+document.getElementById('mesa-search-input').addEventListener('keydown',function(e){
+  if(e.key==='Enter'){
+    const q=mesaNormalize(this.value);
+    const matches=seatingChart.filter(g=>mesaNormalize(g.name).includes(q));
+    if(matches.length===1)mesaSelect(matches[0].name);
+  }
+});
+document.addEventListener('click',function(e){
+  const box=document.getElementById('mesa-suggestions');
+  const input=document.getElementById('mesa-search-input');
+  if(box&&!box.contains(e.target)&&e.target!==input)box.classList.remove('open');
+});
+
 function getRSVPs(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');}catch{return[];}}
 
 function renderDashboard(){
@@ -1324,6 +1468,7 @@ const observer=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isI
 document.querySelectorAll('.fade-in').forEach(el=>observer.observe(el));
 
 applyTranslations();
+if(location.hash==='#mesa')showPage('mesa');
 </script>
 </body>
 </html>
