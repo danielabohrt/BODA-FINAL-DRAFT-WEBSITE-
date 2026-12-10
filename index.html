@@ -313,13 +313,17 @@ nav{position:sticky;top:0;z-index:100;background:rgba(250,249,246,0.97);backdrop
 .mesa-result{display:none;margin-top:2.5rem}
 .mesa-result.show{display:block}
 .mesa-result-name{font-family:var(--sans);font-size:13px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:0.5rem}
-.mesa-result-table{font-family:var(--display);font-size:42px;color:var(--sage-deep);margin-bottom:2rem}
+.mesa-result-table{font-family:var(--display);font-size:42px;color:var(--sage-deep)}
+.mesa-result-seat{font-family:var(--sans);font-size:14px;letter-spacing:0.08em;text-transform:uppercase;color:var(--mid);margin-bottom:2rem}
 .mesa-floorplan{max-width:460px;margin:0 auto}
 .mesa-floorplan svg{width:100%;height:auto;display:block}
 .mesa-table-circle{fill:var(--sand-pale);stroke:var(--border);stroke-width:1;transition:fill 0.3s,stroke 0.3s}
 .mesa-table-circle.highlight{fill:var(--sage-deep);stroke:var(--sage-deep)}
 .mesa-table-label{font-family:var(--sans);font-size:11px;fill:var(--dark);text-anchor:middle;dominant-baseline:middle;pointer-events:none}
 .mesa-table-label.highlight{fill:#fff;font-weight:600}
+.mesa-seat-dot{fill:var(--sand-light);stroke:var(--border-soft);stroke-width:1}
+.mesa-seat-dot.highlight{fill:var(--sage-deep);stroke:var(--sage-deep)}
+.mesa-seat-num{font-family:var(--sans);font-size:8px;font-weight:600;fill:#fff;text-anchor:middle;dominant-baseline:middle;pointer-events:none}
 .mesa-reset-link{display:inline-block;margin-top:1.25rem;font-family:var(--sans);font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--sage-deep);text-decoration:underline;cursor:pointer}
 
 /* ── DASHBOARD ───────────────────────────────────── */
@@ -922,6 +926,7 @@ footer em{color:var(--sage-deep)}
     <div class="mesa-result" id="mesa-result">
       <div class="mesa-result-name" id="mesa-result-name"></div>
       <div class="mesa-result-table" id="mesa-result-table"></div>
+      <div class="mesa-result-seat" id="mesa-result-seat"></div>
       <div class="mesa-floorplan">
         <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
           <rect x="10" y="10" width="380" height="280" rx="6" fill="none" style="stroke:var(--border-soft)" stroke-width="1" stroke-dasharray="4 4"/>
@@ -961,6 +966,7 @@ footer em{color:var(--sage-deep)}
             <circle class="mesa-table-circle" id="mesa-table-8" cx="250" cy="255" r="20"/>
             <text class="mesa-table-label" id="mesa-table-label-8" x="250" y="256">8</text>
           </g>
+          <g id="mesa-seats-layer"></g>
         </svg>
       </div>
       <span class="mesa-reset-link" onclick="mesaReset()" data-i18n="mesa.reset">Buscar otro nombre</span>
@@ -1066,7 +1072,7 @@ es:{
   'hm.chocolate.title':'Tour del árbol a la barra','hm.chocolate.body':'Cómo se hace el chocolate, de principio a fin, en una plantación de cacao.','hm.chocolate.goal':'Objetivo: $300',
   'hm.zip.title':'Zip line y tranvía aéreo','hm.zip.body':'Cuatro horas de tirolesa, tranvía aéreo y caminata por el bosque tropical.','hm.zip.goal':'Objetivo: $200',
   'hm.catamaran.title':'Crucero en catamarán','hm.catamaran.body':'Día completo navegando y conociendo la costa de Santa Lucía.','hm.catamaran.goal':'Objetivo: $300',
-  'mesa.title':'Encuentra tu mesa','mesa.intro':'Escribe tu nombre para encontrar tu mesa.','mesa.placeholder':'Escribe tu nombre...','mesa.table.prefix':'Mesa',
+  'mesa.title':'Encuentra tu mesa','mesa.intro':'Escribe tu nombre para encontrar tu mesa.','mesa.placeholder':'Escribe tu nombre...','mesa.table.prefix':'Mesa','mesa.seat.prefix':'Asiento',
   'mesa.empty':'No encontramos ese nombre. Por favor pregunta en la mesa de bienvenida.','mesa.reset':'Buscar otro nombre','mesa.head.table':'Mesa principal','mesa.dance.floor':'Pista',
   'sched.eyebrow':'Sábado, 19 de Diciembre de 2026','sched.program.title':'Programación',
   'sched.1.title':'Ceremonia religiosa','sched.2.title':'Cóctel de recepción','sched.3.title':'Cena de recepción',
@@ -1131,7 +1137,7 @@ en:{
   'hm.chocolate.title':'Tree to Bar Chocolate Tour','hm.chocolate.body':'How chocolate is made, start to finish, on a working cacao plantation.','hm.chocolate.goal':'Goal: $300',
   'hm.zip.title':'Zip Line & Aerial Tram','hm.zip.body':'A 4-hour zip line, aerial tram, and rainforest hiking tour.','hm.zip.goal':'Goal: $200',
   'hm.catamaran.title':'Catamaran Sightseeing Cruise','hm.catamaran.body':'A full day sailing and sightseeing along the St. Lucia coast.','hm.catamaran.goal':'Goal: $300',
-  'mesa.title':'Find your table','mesa.intro':'Type your name to find your table.','mesa.placeholder':'Type your name...','mesa.table.prefix':'Table',
+  'mesa.title':'Find your table','mesa.intro':'Type your name to find your table.','mesa.placeholder':'Type your name...','mesa.table.prefix':'Table','mesa.seat.prefix':'Seat',
   'mesa.empty':'We couldn\'t find that name. Please ask at the welcome table.','mesa.reset':'Search another name','mesa.head.table':'Head table','mesa.dance.floor':'Dance floor',
   'sched.eyebrow':'Saturday, December 19, 2026','sched.program.title':'Program',
   'sched.1.title':'Religious ceremony','sched.2.title':'Reception cocktail','sched.3.title':'Reception dinner',
@@ -1290,9 +1296,28 @@ document.getElementById('fund-modal-overlay').addEventListener('click',function(
 
 // ── FIND YOUR TABLE (test data — placeholder) ──
 const seatingChart=[
-  {name:'Daniela Bohrt',table:1},
-  {name:'Jimmy Oatman',table:1}
+  {name:'Daniela Bohrt',table:1,seat:1},
+  {name:'Jimmy Oatman',table:1,seat:2}
 ];
+const mesaTableCenters={1:{cx:70,cy:95},2:{cx:330,cy:95},3:{cx:70,cy:155},4:{cx:330,cy:155},5:{cx:70,cy:220},6:{cx:330,cy:220},7:{cx:150,cy:255},8:{cx:250,cy:255}};
+function mesaRenderSeats(tableNum,seatNum){
+  const layer=document.getElementById('mesa-seats-layer');
+  if(!layer)return;
+  const center=mesaTableCenters[tableNum];
+  if(!center){layer.innerHTML='';return;}
+  const R=30;
+  let svg='';
+  for(let i=1;i<=10;i++){
+    const angle=(i-1)*36-90;
+    const rad=angle*Math.PI/180;
+    const x=(center.cx+R*Math.cos(rad)).toFixed(1);
+    const y=(center.cy+R*Math.sin(rad)).toFixed(1);
+    const isMine=i===seatNum;
+    svg+='<circle class="mesa-seat-dot'+(isMine?' highlight':'')+'" cx="'+x+'" cy="'+y+'" r="'+(isMine?7:5)+'"/>';
+    if(isMine)svg+='<text class="mesa-seat-num" x="'+x+'" y="'+y+'">'+i+'</text>';
+  }
+  layer.innerHTML=svg;
+}
 function mesaNormalize(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();}
 function mesaSearch(value){
   const box=document.getElementById('mesa-suggestions');
@@ -1314,12 +1339,14 @@ function mesaSelect(name){
   document.getElementById('mesa-empty').classList.remove('show');
   document.getElementById('mesa-result-name').textContent=guest.name;
   document.getElementById('mesa-result-table').textContent=t('mesa.table.prefix')+' '+guest.table;
+  document.getElementById('mesa-result-seat').textContent=t('mesa.seat.prefix')+' '+guest.seat;
   document.querySelectorAll('.mesa-table-circle').forEach(el=>el.classList.remove('highlight'));
   document.querySelectorAll('.mesa-table-label').forEach(el=>el.classList.remove('highlight'));
   const circle=document.getElementById('mesa-table-'+guest.table);
   const label=document.getElementById('mesa-table-label-'+guest.table);
   if(circle)circle.classList.add('highlight');
   if(label)label.classList.add('highlight');
+  mesaRenderSeats(guest.table,guest.seat);
   document.getElementById('mesa-result').classList.add('show');
 }
 function mesaReset(){
@@ -1330,6 +1357,7 @@ function mesaReset(){
   document.getElementById('mesa-empty').classList.remove('show');
   document.getElementById('mesa-suggestions').classList.remove('open');
   document.getElementById('mesa-suggestions').innerHTML='';
+  document.getElementById('mesa-seats-layer').innerHTML='';
 }
 document.getElementById('mesa-search-input').addEventListener('keydown',function(e){
   if(e.key==='Enter'){
