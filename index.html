@@ -316,11 +316,14 @@ nav{position:sticky;top:0;z-index:100;background:rgba(250,249,246,0.97);backdrop
 .mesa-result-table{font-family:var(--display);font-size:42px;color:var(--sage-deep);margin-bottom:2rem}
 .mesa-floorplan{max-width:640px;margin:0 auto}
 .mesa-floorplan svg{width:100%;height:auto;display:block}
-.mesa-table-circle{fill:var(--sand-pale);stroke:var(--border);stroke-width:1;transition:fill 0.3s,stroke 0.3s}
-.mesa-table-circle.highlight{fill:var(--sage-deep);stroke:var(--sage-deep)}
+.mesa-floorplan svg>g{transition:opacity 0.4s}
+.mesa-floorplan svg>g.mesa-dim{opacity:0.22}
+.mesa-table-circle{fill:var(--sand-pale);stroke:var(--border);stroke-width:1;transition:fill 0.3s,stroke 0.3s;transform-box:fill-box;transform-origin:center}
+.mesa-table-circle.highlight{fill:var(--sage-deep);stroke:var(--sage-deep);stroke-width:2.5;transform:scale(1.22);animation:mesaPulse 1.6s ease-in-out 2}
 .mesa-table-label{font-family:var(--sans);font-size:11px;fill:var(--dark);text-anchor:middle;dominant-baseline:middle;pointer-events:none}
 .mesa-table-label.highlight{fill:#fff;font-weight:600}
 .mesa-seat-dot{fill:var(--sand-light);stroke:var(--border-soft);stroke-width:1}
+@keyframes mesaPulse{0%,100%{filter:drop-shadow(0 0 0 rgba(107,114,96,0))}50%{filter:drop-shadow(0 0 18px rgba(107,114,96,0.8))}}
 .mesa-reset-link{display:inline-block;margin-top:1.25rem;font-family:var(--sans);font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--sage-deep);text-decoration:underline;cursor:pointer}
 
 /* ── DASHBOARD ───────────────────────────────────── */
@@ -1283,7 +1286,12 @@ function mesaSelect(idx){
   const label=document.getElementById('mesa-table-label-'+guest.table);
   if(circle)circle.classList.add('highlight');
   if(label)label.classList.add('highlight');
+  const groups=document.querySelectorAll('.mesa-floorplan svg>g');
+  groups.forEach(g=>{
+    g.classList.toggle('mesa-dim',!(circle&&g.contains(circle)));
+  });
   document.getElementById('mesa-result').classList.add('show');
+  if(circle)circle.scrollIntoView({behavior:'smooth',block:'center'});
 }
 function mesaReset(){
   const input=document.getElementById('mesa-search-input');
@@ -1293,6 +1301,7 @@ function mesaReset(){
   document.getElementById('mesa-empty').classList.remove('show');
   document.getElementById('mesa-suggestions').classList.remove('open');
   document.getElementById('mesa-suggestions').innerHTML='';
+  document.querySelectorAll('.mesa-floorplan svg>g').forEach(g=>g.classList.remove('mesa-dim'));
 }
 document.getElementById('mesa-search-input').addEventListener('keydown',function(e){
   if(e.key==='Enter'){
